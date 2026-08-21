@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваша встреча — ГК ЕДИНО</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF7F2;
+    --cream: #F3EDE4;
+    --cream-dark: #E8DFD2;
+    --warm-white: #FFFFFF;
+    --gold: #B69455;
+    --gold-deep: #9A7B3F;
+    --gold-light: #D4B980;
+    --gold-pale: rgba(182,148,85,0.08);
+    --gold-border: rgba(182,148,85,0.18);
+    --espresso: #2C2520;
+    --espresso-light: #4A3F36;
+    --walnut: #6B5D50;
+    --taupe: #9A8E80;
+    --silk: #D5CEC4;
+    --blush: #F0E8DC;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --shadow: 0 2px 24px rgba(44,37,32,0.06);
+    --shadow-lg: 0 8px 40px rgba(44,37,32,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--espresso);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .anim { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .anim-d1 { animation-delay: 0.08s; }
+  .anim-d2 { animation-delay: 0.16s; }
+  .anim-d3 { animation-delay: 0.24s; }
+  .anim-d4 { animation-delay: 0.32s; }
+  .anim-d5 { animation-delay: 0.4s; }
+  .anim-d6 { animation-delay: 0.5s; }
+  .anim-d7 { animation-delay: 0.6s; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: 44px 24px 60px;
+    text-align: center;
+    background: linear-gradient(175deg, #FDF9F4 0%, var(--cream) 60%, var(--cream-dark) 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(182,148,85,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    opacity: 0.35;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 22px;
+    background: var(--warm-white);
+    border: 1px solid var(--gold-border);
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(182,148,85,0.08);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse-soft 2.5s ease infinite;
+  }
+
+  .hero-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--taupe);
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--gold-deep);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ===== DATE CARD ===== */
+  .date-card {
+    margin: -32px 16px 0;
+    max-width: 448px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+    background: var(--warm-white);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .date-main {
+    display: flex;
+    align-items: center;
+    padding: 28px 24px;
+    gap: 22px;
+    background: linear-gradient(135deg, rgba(182,148,85,0.04) 0%, transparent 100%);
+  }
+  .date-box {
+    width: 84px;
+    height: 84px;
+    min-width: 84px;
+    background: linear-gradient(145deg, var(--gold), var(--gold-deep));
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--warm-white);
+    box-shadow: 0 4px 16px rgba(182,148,85,0.25);
+  }
+  .date-box .day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .date-box .month {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+  .date-info .time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .date-info .weekday {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--taupe);
+    margin-top: 6px;
+    text-transform: capitalize;
+  }
+  .date-until {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-border);
+    padding: 4px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  .date-divider {
+    height: 1px;
+    margin: 0 24px;
+    background: linear-gradient(90deg, transparent, var(--silk), transparent);
+  }
+
+  .date-details { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .dd-row { display: flex; align-items: center; gap: 14px; }
+  .dd-icon {
+    width: 38px; height: 38px; min-width: 38px;
+    background: var(--blush);
+    border: 1px solid var(--cream-dark);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-deep);
+  }
+  .dd-icon svg { width: 16px; height: 16px; }
+  .dd-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--taupe); line-height: 1;
+  }
+  .dd-value {
+    font-size: 14px; font-weight: 400; color: var(--espresso);
+    margin-top: 2px; line-height: 1.3;
+  }
+  .dd-value a {
+    color: var(--gold-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-border);
+  }
+
+  /* ===== SECTION ===== */
+  .section { padding: 36px 0 0; }
+  .section-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--gold-deep); margin-bottom: 18px; padding: 0 4px;
+  }
+
+  /* ===== CALENDAR ===== */
+  .cal-buttons { display: flex; gap: 10px; }
+  .cal-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 15px 12px; border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+    border: 1px solid var(--silk);
+    background: var(--warm-white);
+    color: var(--espresso);
+    transition: all 0.3s;
+    box-shadow: 0 1px 4px rgba(44,37,32,0.04);
+  }
+  .cal-btn svg { width: 16px; height: 16px; color: var(--gold); }
+  .cal-btn:hover {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+    box-shadow: 0 2px 12px rgba(182,148,85,0.1);
+  }
+
+  /* ===== WARMING ===== */
+  .warm-card {
+    background: var(--warm-white);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s;
+  }
+  .warm-card:hover { box-shadow: var(--shadow-lg); }
+  .warm-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    opacity: 0.5;
+  }
+  .warm-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: var(--gold); opacity: 0.12;
+    position: absolute; top: 10px; right: 20px; line-height: 1;
+  }
+  .warm-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+  .warm-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px; font-weight: 500;
+    color: var(--espresso); margin-bottom: 10px; line-height: 1.25;
+  }
+  .warm-text {
+    font-size: 14px; font-weight: 300;
+    color: var(--walnut); line-height: 1.75;
+  }
+  .warm-text strong { color: var(--espresso); font-weight: 500; }
+
+  /* ===== STATS ===== */
+  .stats-row { display: flex; gap: 10px; margin-top: 12px; }
+  .stat-box {
+    flex: 1;
+    background: var(--warm-white);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 20px 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px; font-weight: 500;
+    color: var(--gold-deep); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 400;
+    color: var(--taupe); margin-top: 6px; line-height: 1.3;
+  }
+
+  /* ===== MAP ===== */
+  .map-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+    background: var(--warm-white);
+    box-shadow: var(--shadow);
+  }
+  .map-frame {
+    width: 100%; height: 200px;
+    border: none; display: block;
+  }
+  .map-buttons { padding: 12px; display: flex; gap: 8px; }
+  .map-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 12px;
+    background: var(--blush);
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 500;
+    color: var(--espresso-light);
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .map-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
+  .map-btn svg { width: 14px; height: 14px; color: var(--gold); }
+
+  /* ===== TRANSPORT ===== */
+  .transport-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .transport-item:last-child { border-bottom: none; }
+  .transport-emoji { font-size: 22px; min-width: 30px; text-align: center; line-height: 1.4; }
+  .transport-desc {
+    font-size: 14px; line-height: 1.65;
+    color: var(--walnut); font-weight: 300;
+  }
+  .transport-desc strong { color: var(--espresso); font-weight: 500; }
+
+  /* ===== CONFIRM ===== */
+  .confirm-wrap { padding: 40px 0 16px; }
+  .confirm-btn {
+    display: block; width: 100%; padding: 20px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+    color: var(--warm-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 600;
+    border: none; border-radius: var(--radius);
+    cursor: pointer; text-align: center; text-decoration: none;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(182,148,85,0.25);
+  }
+  .confirm-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.2) 50%, transparent 80%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease infinite;
+  }
+  .confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(182,148,85,0.35);
+  }
+  .confirmed-badge {
+    display: none;
+    align-items: center; justify-content: center; gap: 12px;
+    padding: 20px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius);
+  }
+  .confirmed-badge svg { color: var(--gold-deep); }
+  .confirmed-badge span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px; font-weight: 500;
+    color: var(--gold-deep);
+  }
+
+  .reschedule { text-align: center; padding: 14px 0; }
+  .reschedule a {
+    font-size: 13px; color: var(--taupe);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--silk);
+    transition: color 0.3s;
+  }
+  .reschedule a:hover { color: var(--gold-deep); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center; padding: 36px 24px 40px;
+    color: var(--taupe); font-size: 12px; line-height: 1.6;
+    position: relative;
+  }
+  .footer::before {
+    content: '';
+    position: absolute; top: 0; left: 15%; right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    opacity: 0.3;
+  }
+  .footer a { color: var(--gold-deep); text-decoration: none; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 500;
+    color: var(--walnut); letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--espresso); color: var(--cream);
+    padding: 14px 28px; border-radius: 14px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: 0 8px 30px rgba(44,37,32,0.2);
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    z-index: 100; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== NOTICE ===== */
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, var(--gold-pale) 0%, rgba(182,148,85,0.03) 100%);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius-sm);
+    margin-top: 16px;
+  }
+  .notice-icon {
+    min-width: 36px; height: 36px;
+    background: var(--warm-white);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .notice-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 4px;
+  }
+  .notice-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--walnut);
+    line-height: 1.6;
+  }
+
+  /* ===== ONLINE JOIN ===== */
+  .join-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #2A7DE1 0%, #1A5FB4 100%);
+    color: var(--warm-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(42,125,225,0.2);
+  }
+  .join-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(42,125,225,0.3);
+  }
+  .join-btn svg { width: 20px; height: 20px; }
+
+  @media (max-width: 380px) {
+    .hero-title { font-size: 30px; }
+    .date-main { padding: 20px 18px; gap: 16px; }
+    .date-box { width: 72px; height: 72px; min-width: 72px; }
+    .date-box .day { font-size: 32px; }
+    .date-info .time { font-size: 36px; }
+    .warm-card { padding: 22px 18px; }
+    .stats-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge anim">Персональное приглашение</div>
+  <div class="hero-greeting anim anim-d1" id="greeting">Здравствуйте!</div>
+  <h1 class="hero-title anim anim-d2">Ваша встреча<br>назначена</h1>
+  <div class="hero-subtitle anim anim-d3" id="projectName">ГК ЕДИНО</div>
+</div>
+
+<div class="container">
+  <div class="date-card anim anim-d3">
+    <div class="date-main">
+      <div class="date-box">
+        <span class="day" id="dateDay">—</span>
+        <span class="month" id="dateMonth">—</span>
+      </div>
+      <div class="date-info">
+        <div class="time" id="timeDisplay">—:—</div>
+        <div class="weekday" id="weekday"></div>
+        <div class="date-until" id="until"></div>
+      </div>
+    </div>
+    <div class="date-divider"></div>
+    <div class="date-details">
+      <div class="dd-row" id="addressRow">
+        <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="dd-label">Адрес</div><div class="dd-value" id="address">—</div></div>
+      </div>
+      <div class="dd-row" id="onlineLinkRow" style="display:none">
+        <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l5-5m0 0v4m0-4h-4"/><path d="M4 20l5-5"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/></svg></div>
+        <div><div class="dd-label">Подключение</div><div class="dd-value"><a href="#" id="onlineLink" target="_blank">Открыть видеовстречу</a></div></div>
+      </div>
+      <div class="dd-row" id="managerRow">
+        <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="dd-label">Ваш менеджер</div><div class="dd-value" id="manager">—</div></div>
+      </div>
+      <div class="dd-row">
+        <div class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="dd-label">Телефон</div><div class="dd-value"><a href="#" id="phoneLink">—</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice anim anim-d4">
+    <div class="notice-icon">📞</div>
+    <div>
+      <div class="notice-title" id="noticeTitle"></div>
+      <div class="notice-text" id="noticeText"></div>
+    </div>
+  </div>
+
+  <div class="section anim anim-d4" id="onlineJoinSection" style="display:none">
+    <div class="section-label">Подключение к встрече</div>
+    <a class="join-btn" id="joinBtn" href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      Перейти к видеовстрече
+    </a>
+    <div class="notice" style="margin-top:12px">
+      <div class="notice-icon">💡</div>
+      <div>
+        <div class="notice-title">Как подготовиться</div>
+        <div class="notice-text" id="onlinePrepText">Проверьте камеру и микрофон заранее.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section anim anim-d4">
+    <div class="section-label">Добавить в календарь</div>
+    <div class="cal-buttons">
+      <a class="cal-btn" id="googleCalBtn" href="#" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Google
+      </a>
+      <button class="cal-btn" id="icsBtn" style="font-family:'Inter',sans-serif">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        iPhone / Другой
+      </button>
+    </div>
+  </div>
+
+  <div class="section anim anim-d5" id="warmingSection">
+    <div class="section-label">Что вас ждёт на встрече</div>
+    <div class="warm-card">
+      <span class="warm-num">01</span>
+      <span class="warm-icon">🏡</span>
+      <div class="warm-title">Покажем всё вживую</div>
+      <div class="warm-text" id="warm1">Вы увидите <strong>шоурум с реальной отделкой</strong>, прогуляетесь по территории, оцените виды из окон. Фотографии не передают ощущение пространства — увидеть лично совсем другое.</div>
+    </div>
+    <div class="warm-card">
+      <span class="warm-num">02</span>
+      <span class="warm-icon">📐</span>
+      <div class="warm-title">Подберём планировку под вас</div>
+      <div class="warm-text">Менеджер покажет <strong>все доступные планировки</strong> и поможет выбрать квартиру под ваши задачи. Виды из окон, этаж, сторона света — обсудим всё на месте.</div>
+    </div>
+    <div class="warm-card">
+      <span class="warm-num">03</span>
+      <span class="warm-icon">💰</span>
+      <div class="warm-title">Рассчитаем стоимость</div>
+      <div class="warm-text">Подготовим <strong>персональный расчёт</strong> с учётом всех доступных программ: рассрочка от застройщика, ипотечные программы, trade-in. На встрече фиксируем лучшие условия.</div>
+    </div>
+    <div class="warm-card">
+      <span class="warm-num">04</span>
+      <span class="warm-icon">🎁</span>
+      <div class="warm-title">Специальные условия</div>
+      <div class="warm-text" id="warm4">При посещении офиса продаж вы получаете <strong>доступ к специальным предложениям</strong>, которые не публикуются на сайте. Акции, скидки и бонусы — только при личной встрече.</div>
+    </div>
+  </div>
+
+  <div class="section anim anim-d6" id="statsSection">
+    <div class="stats-row" id="statsRow"></div>
+  </div>
+
+  <div class="section anim anim-d6" id="mapSection">
+    <div class="section-label">Как добраться</div>
+    <div class="map-wrap">
+      <iframe class="map-frame" id="mapFrame" src="" allowfullscreen loading="lazy"></iframe>
+      <div class="map-buttons">
+        <a class="map-btn" id="yandexNaviBtn" href="#" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Навигатор
+        </a>
+        <a class="map-btn" id="yandexMapsBtn" href="#" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Яндекс Карты
+        </a>
+        <a class="map-btn" id="twoGisBtn" href="#" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          2ГИС
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section anim anim-d7" id="transportSection">
+    <div id="transportList"></div>
+  </div>
+
+  <div class="confirm-wrap anim anim-d7">
+    <button class="confirm-btn" id="confirmBtn" onclick="confirmMeeting()">Подтверждаю встречу</button>
+    <div class="confirmed-badge" id="confirmedBadge">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Встреча подтверждена</span>
+    </div>
+    <div class="reschedule"><a href="#" id="rescheduleLink">Не получается прийти? Напишите нам</a></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo" id="footerLogo">ГК ЕДИНО</div>
+    <div id="footerAddress"></div>
+    <div style="margin-top:8px"><a href="#" id="footerPhone">—</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║                                                                  ║
+   ║   📝 БЛОК НАСТРОЕК — РЕДАКТИРУЙТЕ ТОЛЬКО ЭТОТ РАЗДЕЛ            ║
+   ║                                                                  ║
+   ║   Всё, что можно менять, собрано здесь.                          ║
+   ║   Остальной код ниже — не трогать.                               ║
+   ║                                                                  ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+
+// ─── 1. ПРОЕКТЫ ─────────────────────────────────────────────────────
+// Добавить новый проект: скопировать блок 'tishin', вставить ниже,
+// поменять ключ (латиницей) и заполнить данные.
+// В маппинге (раздел 2) добавить кириллические варианты.
+
+const PROJECTS = {
+
+  'tishin': {
+    // Название (короткое и полное) — показываются в шапке и карточке
+    name:     'ЖК ТИШИН',
+    subtitle: 'Жилой комплекс ТИШИН',
+
+    // Адрес офиса продаж
+    address: 'Ленинградская обл., п. Новоселье',
+
+    // Координаты для карты (Яндекс Карты)
+    // Как узнать: откройте Яндекс Карты → нажмите на точку → координаты внизу
+    coords: { lat: 59.7843, lng: 30.1528 },
+
+    // Телефон офиса продаж (с кодом страны)
+    phone: '+7 (XXX) XXX-XX-XX',
+
+    // Цифры для блока статистики (3 штуки)
+    stats: [
+      { num: '7',  label: 'мин до КАД' },
+      { num: '15', label: 'мин до метро' },
+      { num: '3',  label: 'детских сада' },
+    ],
+
+    // Тексты подогрева (блоки 1 и 4 — уникальные для проекта)
+    // <strong>жирный текст</strong> — выделение ключевых фраз
+    warm1: 'Вы увидите <strong>шоурум с реальной отделкой ТИШИН</strong>, прогуляетесь по территории комплекса, оцените виды на лес и тишину вокруг. Фотографии не передают атмосферу — это нужно почувствовать лично.',
+    warm4: 'Только при визите в офис продаж ЖК ТИШИН — <strong>доступ к закрытым лотам и специальным ценам</strong>, которые не публикуются на сайте. Акции, скидки и бонусы для тех, кто приехал лично.',
+
+    // Как добраться (можно добавить/удалить строки)
+    transport: [
+      { emoji: '🚗', text: '<strong>На машине:</strong> Таллинское шоссе (Е20) → поворот на Новоселье. Бесплатная парковка у офиса продаж.' },
+      { emoji: '🚌', text: '<strong>Автобус:</strong> от м. Проспект Ветеранов, маршрут №XXX до ост. «Новоселье». Далее 5 мин пешком.' },
+      { emoji: '☕', text: '<strong>На месте:</strong> угостим кофе, дадим время осмотреться. Встреча — 40–60 минут, без спешки.' },
+    ],
+  },
+
+  'lesart': {
+    name:     'ЖК ЛесАРТ',
+    subtitle: 'Жилой комплекс ЛесАРТ',
+    address:  'Ленинградская обл., п. Новоселье',
+    coords:   { lat: 59.7843, lng: 30.1528 },
+    phone:    '+7 (XXX) XXX-XX-XX',
+    stats: [
+      { num: '5',  label: 'мин до леса' },
+      { num: '15', label: 'мин до метро' },
+      { num: '2',  label: 'школы рядом' },
+    ],
+    warm1: 'Вы увидите <strong>демонстрационную квартиру ЛесАРТ</strong>, прогуляетесь по территории и оцените близость к лесопарку. Здесь нужно побывать, чтобы почувствовать, как это — жить у леса.',
+    warm4: 'Только при визите в офис продаж ЖК ЛесАРТ — <strong>доступ к лучшим лотам и закрытым ценам</strong>. Персональные условия и актуальные акции — для тех, кто приехал лично.',
+    transport: [
+      { emoji: '🚗', text: '<strong>На машине:</strong> Таллинское шоссе (Е20) → поворот на Новоселье. Бесплатная парковка у офиса продаж.' },
+      { emoji: '🚌', text: '<strong>Автобус:</strong> от м. Проспект Ветеранов, маршрут №XXX до ост. «Новоселье». Далее 5 мин пешком.' },
+      { emoji: '☕', text: '<strong>На месте:</strong> угостим кофе, покажем всё без спешки. Встреча — 40–60 минут.' },
+    ],
+  },
+
+  // Чтобы добавить третий проект — раскомментируйте и заполните:
+  // 'newproject': {
+  //   name:     'ЖК НОВЫЙ',
+  //   subtitle: 'Жилой комплекс НОВЫЙ',
+  //   address:  'Адрес офиса продаж',
+  //   coords:   { lat: 00.0000, lng: 00.0000 },
+  //   phone:    '+7 (XXX) XXX-XX-XX',
+  //   stats:    [{ num: '10', label: 'мин до центра' }],
+  //   warm1:    'Текст подогрева блок 1...',
+  //   warm4:    'Текст подогрева блок 4...',
+  //   transport: [
+  //     { emoji: '🚗', text: '<strong>На машине:</strong> описание маршрута.' },
+  //   ],
+  // },
+};
+
+
+// ─── 2. МАППИНГ НАЗВАНИЙ ПРОЕКТОВ ──────────────────────────────────
+// Что писать в amoCRM (поле «Проект») → какой ключ из PROJECTS выше
+// Добавьте сюда все варианты написания, которые могут попасть из CRM
+
+const PROJECT_MAP = {
+  'тишин':      'tishin',
+  'жк тишин':   'tishin',
+  'tishin':     'tishin',
+  'лесарт':     'lesart',
+  'жк лесарт':  'lesart',
+  'lesart':     'lesart',
+  // 'новый':    'newproject',  // для нового проекта
+};
+
+
+// ─── 3. ТЕКСТЫ ПОДОГРЕВА (общие, не привязаны к проекту) ────────────
+// Блоки 2 и 3 — одинаковые для всех проектов.
+// Блоки 1 и 4 берутся из настроек проекта выше (warm1, warm4).
+
+const WARM_TEXTS = {
+  // Блок 2 — подбор планировки (офлайн)
+  block2_title:  'Подберём планировку под вас',
+  block2_text:   'Менеджер покажет <strong>все доступные планировки</strong> и поможет выбрать квартиру под ваши задачи. Виды из окон, этаж, сторона света — обсудим всё на месте.',
+
+  // Блок 3 — расчёт стоимости (офлайн)
+  block3_title:  'Рассчитаем стоимость',
+  block3_text:   'Подготовим <strong>персональный расчёт</strong> с учётом всех доступных программ: рассрочка от застройщика, ипотечные программы, trade-in. На встрече фиксируем лучшие условия.',
+
+  // ── Онлайн-версии тех же блоков ──
+  online_block1_title: 'Покажем всё на экране',
+  online_block1_text:  'Менеджер покажет вам <strong>презентацию объекта в реальном времени</strong>: планировки, виды из окон, ход строительства, фото и видео с площадки. Вы увидите всё, не выходя из дома.',
+
+  online_block2_title: 'Подберём планировку по видеосвязи',
+  online_block2_text:  'На экране покажем <strong>все доступные планировки</strong>. Сравним варианты, обсудим этажи, виды, площади — всё как при личном визите, только из удобного вам места.',
+
+  online_block3_text:  'Подготовим <strong>персональный расчёт</strong> прямо во время звонка: рассрочка, ипотека, trade-in. Отправим документ вам на почту сразу после встречи.',
+
+  online_block4_title: 'Без обязательств',
+  online_block4_text:  'Онлайн-встреча — <strong>без обязательств</strong>. Задайте любые вопросы, получите расчёт и решите в спокойной обстановке. Если захотите — пригласим на личный визит с экскурсией.',
+
+  // Подсказка «Как подготовиться» для онлайн-встречи
+  online_prep: 'Проверьте камеру и микрофон заранее. Ссылка станет активна за 5 минут до начала. Встреча займёт 30–40 минут — подготовим для вас презентацию и расчёт.',
+};
+
+
+// ─── 4. УВЕДОМЛЕНИЕ ПРО ЗВОНОК ─────────────────────────────────────
+
+const NOTICE = {
+  // Офлайн
+  title: 'В день встречи мы вам позвоним',
+  text:  'Утром в день встречи менеджер свяжется с вами для подтверждения. Пожалуйста, будьте на связи — так мы сможем подготовить всё к вашему приезду.',
+
+  // Онлайн
+  online_title: 'В день встречи мы вам позвоним',
+  online_text:  'Утром в день встречи менеджер свяжется с вами для подтверждения. Пожалуйста, будьте на связи — ссылка на видеовстречу уже в этой странице.',
+};
+
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║                                                                  ║
+   ║   🚫 НИЖЕ ЭТОЙ ЛИНИИ НЕ РЕДАКТИРОВАТЬ                           ║
+   ║   (код, который читает настройки и строит страницу)              ║
+   ║                                                                  ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+const params = new URLSearchParams(window.location.search);
+const clientName = params.get('name')||'', dateStr = params.get('date')||'', timeStr = params.get('time')||'12:00';
+const addressParam = params.get('address')||'', managerName = params.get('manager')||'';
+const phoneParam = params.get('phone')||'', dealId = params.get('deal_id')||'';
+const meetingType = (params.get('type')||'offline').toLowerCase(); // online или offline
+const onlineLink = params.get('link')||''; // ссылка на видеовстречу
+
+// Маппинг проекта: кириллица → ключ
+const PROJECT_MAP = {
+  'тишин':'tishin','жк тишин':'tishin','tishin':'tishin',
+  'лесарт':'lesart','жк лесарт':'lesart','lesart':'lesart',
+};
+const rawProject = (params.get('project')||'').toLowerCase().trim();
+const projectKey = PROJECT_MAP[rawProject] || rawProject;
+
+const isOnline = meetingType === 'online';
+const project = PROJECTS[projectKey]||null;
+const displayAddress = addressParam||(project?project.address:'—');
+const displayPhone = phoneParam||(project?project.phone:'—');
+const coords = project?project.coords:{lat:59.7843,lng:30.1528};
+
+const MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+
+let meetingDate = null;
+if(dateStr){
+  let y,m,d;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(dateStr)){[y,m,d]=dateStr.split('-').map(Number);}
+  else if(/^\d{2}\.\d{2}\.\d{4}$/.test(dateStr)){[d,m,y]=dateStr.split('.').map(Number);}
+  else if(/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)){[d,m,y]=dateStr.split('/').map(Number);}
+  else if(/^\d+$/.test(dateStr)){const ts=new Date(Number(dateStr)*1000);y=ts.getFullYear();m=ts.getMonth()+1;d=ts.getDate();}
+  else{const fallback=new Date(dateStr);if(!isNaN(fallback)){y=fallback.getFullYear();m=fallback.getMonth()+1;d=fallback.getDate();}}
+  if(y&&m&&d){const[h,mi]=timeStr.split(':').map(Number);meetingDate=new Date(y,m-1,d,h||12,mi||0);}
+}
+
+function fillPage(){
+  if(clientName) document.getElementById('greeting').textContent=clientName+', здравствуйте!';
+  if(project){
+    document.getElementById('projectName').textContent=project.subtitle;
+    document.getElementById('footerLogo').textContent=project.name;
+    if(!isOnline){
+      if(project.warm1) document.getElementById('warm1').innerHTML=project.warm1;
+      if(project.warm4) document.getElementById('warm4').innerHTML=project.warm4;
+    }
+  }
+  if(meetingDate){
+    document.getElementById('dateDay').textContent=meetingDate.getDate();
+    document.getElementById('dateMonth').textContent=MS[meetingDate.getMonth()];
+    document.getElementById('timeDisplay').textContent=timeStr;
+    document.getElementById('weekday').textContent=WD[meetingDate.getDay()];
+    const diff=meetingDate-new Date();
+    if(diff>0){const days=Math.floor(diff/864e5);const el=document.getElementById('until');
+      if(days===0)el.textContent='сегодня';
+      else if(days===1)el.textContent='завтра';
+      else el.textContent='через '+days+' '+plu(days,'день','дня','дней');
+    }
+  }
+
+  // Notice
+  document.getElementById('noticeTitle').textContent = isOnline ? NOTICE.online_title : NOTICE.title;
+  document.getElementById('noticeText').textContent = isOnline ? NOTICE.online_text : NOTICE.text;
+
+  // === ONLINE MODE ===
+  if(isOnline){
+    // Hide offline elements
+    document.getElementById('addressRow').style.display='none';
+    document.getElementById('mapSection').style.display='none';
+    document.getElementById('transportSection').style.display='none';
+    document.getElementById('statsSection').style.display='none';
+
+    // Show online elements
+    if(onlineLink){
+      document.getElementById('onlineLinkRow').style.display='flex';
+      document.getElementById('onlineLink').href=onlineLink;
+      document.getElementById('onlineJoinSection').style.display='block';
+      document.getElementById('joinBtn').href=onlineLink;
+      document.getElementById('onlinePrepText').textContent=WARM_TEXTS.online_prep;
+    }
+
+    // Change warming content for online
+    document.getElementById('warm1').innerHTML=WARM_TEXTS.online_block1_text;
+    document.querySelector('#warmingSection .warm-card:nth-child(2) .warm-title').textContent=WARM_TEXTS.online_block2_title;
+    document.querySelector('#warmingSection .warm-card:nth-child(2) .warm-text').innerHTML=WARM_TEXTS.online_block2_text;
+    document.querySelector('#warmingSection .warm-card:nth-child(3) .warm-text').innerHTML=WARM_TEXTS.online_block3_text;
+    document.getElementById('warm4').innerHTML=WARM_TEXTS.online_block4_text;
+    document.querySelector('#warmingSection .warm-card:nth-child(4) .warm-icon').textContent='💻';
+    document.querySelector('#warmingSection .warm-card:nth-child(4) .warm-title').textContent=WARM_TEXTS.online_block4_title;
+    document.querySelector('#warmingSection .warm-card:nth-child(1) .warm-icon').textContent='🖥';
+    document.querySelector('#warmingSection .warm-card:nth-child(1) .warm-title').textContent=WARM_TEXTS.online_block1_title;
+
+    document.getElementById('footerAddress').textContent='Онлайн-встреча';
+  } else {
+    // OFFLINE MODE — fill address, map, transport
+    document.getElementById('address').textContent=displayAddress;
+    document.getElementById('footerAddress').textContent=displayAddress;
+    document.getElementById('mapFrame').src=`https://yandex.ru/map-widget/v1/?ll=${coords.lng},${coords.lat}&z=15&pt=${coords.lng},${coords.lat},pm2dgm`;
+    document.getElementById('yandexMapsBtn').href=`https://yandex.ru/maps/?pt=${coords.lng},${coords.lat}&z=16&l=map`;
+    document.getElementById('yandexNaviBtn').href=`yandexnavi://build_route_on_map?lat_to=${coords.lat}&lon_to=${coords.lng}`;
+    document.getElementById('twoGisBtn').href=`https://2gis.ru/search/${encodeURIComponent(displayAddress)}`;
+    if(project&&project.stats){const r=document.getElementById('statsRow');project.stats.forEach(s=>{const d=document.createElement('div');d.className='stat-box';d.innerHTML=`<div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div>`;r.appendChild(d);});}
+    else document.getElementById('statsSection').style.display='none';
+    if(project&&project.transport){const l=document.getElementById('transportList');project.transport.forEach(t=>{const d=document.createElement('div');d.className='transport-item';d.innerHTML=`<span class="transport-emoji">${t.emoji}</span><div class="transport-desc">${t.text}</div>`;l.appendChild(d);});}
+    else document.getElementById('transportSection').style.display='none';
+  }
+
+  if(managerName)document.getElementById('manager').textContent=managerName;
+  else document.getElementById('managerRow').style.display='none';
+  const cp=displayPhone.replace(/[^\d+]/g,'');
+  document.getElementById('phoneLink').textContent=displayPhone;
+  document.getElementById('phoneLink').href='tel:'+cp;
+  document.getElementById('footerPhone').textContent=displayPhone;
+  document.getElementById('footerPhone').href='tel:'+cp;
+  document.getElementById('rescheduleLink').href='https://wa.me/'+cp.replace('+','')+'?text='+encodeURIComponent('Здравствуйте! Хочу перенести встречу'+(dateStr?' '+dateStr:'')+'.');
+  setupCal();
+}
+
+function setupCal(){
+  if(!meetingDate)return;
+  const end=new Date(meetingDate.getTime()+36e5);
+  const title=(project?project.name+' — ':'')+(isOnline?'Онлайн-встреча':'Встреча в офисе продаж');
+  const loc=isOnline?(onlineLink||'Онлайн'):displayAddress;
+  const desc='Встреча'+(managerName?' с '+managerName:'')+'\\nТел: '+displayPhone+(isOnline&&onlineLink?'\\nСсылка: '+onlineLink:'\\nАдрес: '+displayAddress);
+  document.getElementById('googleCalBtn').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gd(meetingDate)}/${gd(end)}&details=${encodeURIComponent(desc)}&location=${encodeURIComponent(loc)}`;
+  document.getElementById('icsBtn').addEventListener('click',()=>{
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EDINO//RU','BEGIN:VEVENT','DTSTART:'+gd(meetingDate),'DTEND:'+gd(end),'SUMMARY:'+title,'DESCRIPTION:'+desc.replace(/\\n/g,'\\n'),'LOCATION:'+loc,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Встреча через 2 часа','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='meeting.ics';a.click();
+    showToast('Файл скачан — откройте для добавления в календарь');
+  });
+}
+
+function gd(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';}
+function pad(n){return n<10?'0'+n:''+n;}
+function plu(n,o,f,m){const m10=n%10,m100=n%100;if(m100>=11&&m100<=19)return m;if(m10===1)return o;if(m10>=2&&m10<=4)return f;return m;}
+
+function confirmMeeting(){
+  document.getElementById('confirmBtn').style.display='none';
+  document.getElementById('confirmedBadge').style.display='flex';
+  showToast('Спасибо! Мы вас ждём');
+}
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3500);}
+
+fillPage();
+</script>
+</body>
+</html>
